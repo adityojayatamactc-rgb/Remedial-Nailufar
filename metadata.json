@@ -1,0 +1,6 @@
+{
+  "name": "Portal Remedial PKBM Nailufar",
+  "description": "Portal Ujian Remedial Berbasis Komputer (CBT) dan Pemantauan Ketuntasan Belajar Paket C Setara SMA PKBM Nailufar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

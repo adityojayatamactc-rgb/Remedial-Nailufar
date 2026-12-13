@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Akun Guru atau Administrator PKBM Nailufar yang memiliki akses pengelolaan bank soal dan laporan kelas.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Data siswa PKBM Nailufar beserta nilai awal ASAS dan nilai remedial terbaru per mata pelajaran.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "participantNo": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "grade": {
+          "type": "number",
+          "enum": [10, 11, 12]
+        },
+        "program": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "asasScores": {
+          "type": "object"
+        },
+        "remedialScores": {
+          "type": "object"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "participantNo",
+        "grade",
+        "program",
+        "asasScores",
+        "remedialScores",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomQuestion": {
+      "title": "CustomQuestion",
+      "description": "Soal Pilihan Ganda tambahan yang diunggah oleh Guru/Admin per mata pelajaran dan jenjang kelas.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 96,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "grade": {
+          "type": "number",
+          "enum": [10, 11, 12]
+        },
+        "number": {
+          "type": "number"
+        },
+        "stimulus": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "question": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "options": {
+          "type": "object"
+        },
+        "correctAnswer": {
+          "type": "string",
+          "enum": ["A", "B", "C", "D", "E"]
+        },
+        "moduleName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Mudah", "Sedang", "Kompleks"]
+        },
+        "createdByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "subject",
+        "grade",
+        "number",
+        "stimulus",
+        "question",
+        "options",
+        "correctAnswer",
+        "moduleName",
+        "difficulty",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamAttempt": {
+      "title": "ExamAttempt",
+      "description": "Riwayat pengerjaan ujian remedial CBT siswa beserta jawaban, skor, durasi, dan status ketuntasan.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 96,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "studentUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "grade": {
+          "type": "number",
+          "enum": [10, 11, 12]
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "score": {
+          "type": "number"
+        },
+        "correctCount": {
+          "type": "number"
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "answers": {
+          "type": "object"
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "startedAtIso": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "studentId",
+        "studentName",
+        "studentUid",
+        "grade",
+        "subject",
+        "score",
+        "correctCount",
+        "totalQuestions",
+        "passed",
+        "answers",
+        "durationSeconds",
+        "startedAtIso",
+        "submittedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Daftar administrator dan guru PKBM Nailufar yang terverifikasi."
+    },
+    "/students/{studentId}": {
+      "schema": {
+        "$ref": "#/entities/StudentRecord"
+      },
+      "description": "Data rekapitulasi siswa ASAS dan nilai remedial terbaru per mata pelajaran."
+    },
+    "/customQuestions/{questionId}": {
+      "schema": {
+        "$ref": "#/entities/CustomQuestion"
+      },
+      "description": "Bank soal pilihan ganda tambahan yang diunggah oleh Guru/Admin."
+    },
+    "/attempts/{attemptId}": {
+      "schema": {
+        "$ref": "#/entities/ExamAttempt"
+      },
+      "description": "Riwayat pengerjaan ujian remedial siswa beserta skor dan jawaban."
+    }
+  }
+}
